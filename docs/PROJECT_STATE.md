@@ -1,6 +1,19 @@
 # Project state
 
-## Current milestone
+## Compatibility update (2026-10-14)
+
+- Branch: `fix/rimworld-1.7-compatibility`
+- Version: `1.3.1`
+- Name: Declare RimWorld 1.7 compatibility
+- Status: validated and closed
+- Tag: `v1.3.1`
+- Validated local revision: unchanged DLL with compatibility metadata update.
+- Maintainer reports the existing mod works on RimWorld 1.7 unstable. Installed version: 1.7.4977 rev1248.
+- Add 1.7 to supportedVersions and map v1.7 to the shared 1.6 assembly folder.
+- Preserve the previously validated DLL; no rebuild against 1.7 for this shared package.
+- Mod/source project version is 1.3.1. The shipped DLL intentionally remains assembly version 1.3.0.0, identical to the maintainer-tested binary. Old 1.6 build references are unavailable; compilation was not rerun against 1.7. Maintainer explicitly confirmed tests OK and authorized commit/push/tag on 2026-10-14. No Steam upload is claimed.
+
+## Last released milestone
 
 - Version: `1.3.0`
 - Name: Add apparel preview toggle

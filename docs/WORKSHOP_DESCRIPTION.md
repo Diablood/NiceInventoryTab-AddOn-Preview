@@ -31,7 +31,7 @@ Load this add-on after Nice Inventory Tab. The dependency metadata normally hand
 
 [h2]Compatibility[/h2]
 
-Built for RimWorld 1.6.
+Supports RimWorld 1.6 and 1.7. Compatibility with the 1.7 unstable branch has been tested by the maintainer.
 
 The add-on uses RimWorld's standard portrait renderer. Apparel and pawn appearance are shown, but the equipped weapon may be omitted by the standard portrait system. Dedicated compatibility adaptations for alternative portrait renderers are not currently included.
 
@@ -77,7 +77,7 @@ L'add-on doit être chargé après Nice Inventory Tab. Les dépendances déclar�
 
 [h2]Compatibilité[/h2]
 
-Prévu pour RimWorld 1.6.
+Compatible avec RimWorld 1.6 et 1.7. La compatibilité avec la branche instable 1.7 a été testée par le mainteneur.
 
 L'aperçu utilise le moteur de portrait standard de RimWorld. Les vêtements et l'apparence du pawn sont affichés, mais l'arme équipée peut être absente du portrait. Les moteurs de portrait alternatifs ne disposent pas encore d'adaptations dédiées.
 
@@ -97,9 +97,9 @@ Nice Inventory Tab est créé par Andromeda. Ce projet est un add-on indépendan
 ## Workshop metadata checklist
 
 - Title: `Nice Inventory Tab Add-on: Preview`
-- Supported version tag: `1.6`
+- Supported version tags: `1.6`, `1.7`
 - Required items:
   - Harmony — `2009463077`
   - Nice Inventory Tab — `3609897594`
 - Suggested visibility for the first verification: private or friends-only.
-- Suggested update change note: `Add an outfit preview toggle that remembers the headgear visibility preference.`
+- Suggested update change note: `Declare compatibility with RimWorld 1.7 while retaining support for 1.6.`

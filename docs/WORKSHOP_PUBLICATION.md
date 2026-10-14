@@ -3,7 +3,7 @@
 ## Published item
 
 - Title: `Nice Inventory Tab Add-on: Preview`
-- Git release version: `1.3.0`
+- Git release version: `1.3.1`
 - Workshop ID: `3777164660`
 - Workshop URL: https://steamcommunity.com/sharedfiles/filedetails/?id=3777164660
 - Identifier file: `About/PublishedFileId.txt`
@@ -19,16 +19,20 @@ Use the two prepared images in this order:
 
 The existing images illustrate the integrated preview and zoom controls; they predate the headgear and outfit buttons. Refreshing them is a follow-up presentation task.
 
+## RimWorld 1.7 compatibility metadata update
+
+The 2026-10-14 update declares 1.6 and 1.7 and shares the validated 1.6-built DLL. With the local game on 1.7 unstable, use package-mod.cmd -SkipBuild and stage-workshop.cmd -SkipBuild to preserve that DLL. Add the 1.7 supported-version tag when uploading to the existing Workshop item. The images still carry their original 1.6 badge.
+
 ## Build and stage the clean local mod
 
 From the repository root after local validation:
 
 ```powershell
-.\tools\check-project-consistency.cmd -ExpectedVersion 1.3.0
-.\tools\check-project-consistency.cmd -ExpectedVersion 1.3.0 -RequirePublicationReady
-.\build.cmd
-.\package-mod.cmd
-.\stage-workshop.cmd
+.\tools\check-project-consistency.cmd -ExpectedVersion 1.3.1
+.\tools\check-project-consistency.cmd -ExpectedVersion 1.3.1 -RequirePublicationReady
+# Preserve the validated DLL; the installed game is now 1.7 unstable.
+.\package-mod.cmd -SkipBuild
+.\stage-workshop.cmd -SkipBuild
 ```
 
 Default staged location:
@@ -46,7 +50,7 @@ Commit the validated feature branch:
 ```powershell
 git add -A
 git diff --cached --check
-git commit -m "1.3.0 - Add apparel preview toggle"
+git commit -m "1.3.1 - Declare RimWorld 1.7 compatibility"
 ```
 
 Fast-forward the validated feature branch into `develop`:
@@ -54,7 +58,7 @@ Fast-forward the validated feature branch into `develop`:
 ```powershell
 git switch develop
 git pull --ff-only origin develop
-git merge --ff-only feature/apparel-preview-toggle
+git merge --ff-only fix/rimworld-1.7-compatibility
 git push origin develop
 ```
 
@@ -70,11 +74,11 @@ git push origin main
 Create and push the unique annotated stable tag:
 
 ```powershell
-git tag -a v1.3.0 -m "1.3.0 - Add apparel preview toggle"
-git push origin v1.3.0
+git tag -a v1.3.1 -m "1.3.1 - Declare RimWorld 1.7 compatibility"
+git push origin v1.3.1
 ```
 
-Verify that `develop`, `main` and `v1.3.0` resolve to the same commit.
+Verify that `develop`, `main` and `v1.3.1` resolve to the same commit.
 
 ## Workshop update
 
@@ -82,4 +86,4 @@ Verify that `develop`, `main` and `v1.3.0` resolve to the same commit.
 - Run `stage-workshop.cmd`; it preserves item ID `3777164660` in the local upload folder.
 - Use RimWorld's Workshop update action rather than creating a new item.
 - Confirm the Workshop URL still points to item `3777164660` before publishing the update.
-- Suggested Steam change note for `1.3.0`: `Add an outfit preview toggle that remembers the headgear visibility preference.`
+- Suggested Steam change note for `1.3.1`: `Declare compatibility with RimWorld 1.7 while retaining support for 1.6.`

@@ -1,5 +1,25 @@
 # Current testing
 
+## 1.3.1
+
+Status: validated locally; compatibility metadata release closed for publication.
+
+Maintainer confirmed the latest update tests OK and authorized publication on 2026-10-14. This release retains the validated DLL from 1.3.0 without recompilation. Source project target version is 1.3.1.0; packaged assembly remains 1.3.0.0 by design. RimWorld 1.6 compilation references are no longer installed. No gameplay code changes or Steam upload are claimed.
+
+### Final release checks
+
+- Publication-ready consistency check passed for 1.3.1.
+- package-mod.cmd -SkipBuild passed ZIP validation. Packaged DLL, About.xml, LoadFolders.xml and PublishedFileId.txt match the repository by SHA-256; the shipped DLL remains identical to the tested 1.3.0 binary.
+
+### Compatibility metadata evidence (2026-10-14)
+
+- Maintainer reports existing mod works on RimWorld 1.7 unstable; agent has not independently rerun the game.
+- Local installation: 1.7.4977 rev1248.
+- Check declared versions and both LoadFolders mappings; package with -SkipBuild to preserve the validated shared DLL.
+- Consistency check and package with -SkipBuild passed. Repository and packaged DLL SHA-256 unchanged: 2C157665C060F87C99E5FC4EF3F919F249C29DA8A8914863E9D7FF67BCF06931.
+- Local standalone staging directory is absent; no new local copy was installed.
+- Verify supported versions and 1.7 Workshop tag when uploading the package to the existing item.
+
 ## 1.3.0
 
 Status: validated locally after `r3`; milestone closed for publication.

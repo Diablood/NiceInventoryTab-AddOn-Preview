@@ -18,7 +18,7 @@ A different RimWorld Managed directory can be supplied when necessary:
 .\package-mod.cmd -RimWorldManagedDir "C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed"
 ```
 
-To package an already built assembly without rebuilding:
+For the shared 1.6/1.7 compatibility package, preserve the validated 1.6-built assembly. The local default Managed directory may now contain 1.7 assemblies. To package the existing DLL without rebuilding:
 
 ```powershell
 .\package-mod.cmd -SkipBuild
@@ -26,10 +26,10 @@ To package an already built assembly without rebuilding:
 
 ## Output
 
-For stable version `1.3.0`, the generated archive is:
+For stable version `1.3.1`, the generated archive is:
 
 ```text
-dist/NiceInventoryTab-AddOn-Preview-1.3.0.zip
+dist/NiceInventoryTab-AddOn-Preview-1.3.1.zip
 ```
 
 Its installable layout is:

@@ -1,6 +1,6 @@
 # Nice Inventory Tab Add-on: Preview
 
-RimWorld 1.6 add-on for **Nice Inventory Tab** that adds a rotatable and zoomable preview of the selected pawn without modifying the original mod.
+RimWorld 1.6 / 1.7 add-on for **Nice Inventory Tab** that adds a rotatable and zoomable preview of the selected pawn without modifying the original mod.
 
 ![Workshop key image](docs/images/workshop-main.png)
 
@@ -11,7 +11,7 @@ RimWorld 1.6 add-on for **Nice Inventory Tab** that adds a rotatable and zoomabl
 Current stable version:
 
 ```text
-1.3.0 - Add apparel preview toggle
+1.3.1 - Declare RimWorld 1.7 compatibility
 ```
 
 Steam Workshop:
@@ -32,7 +32,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3777164660
 
 ## Requirements
 
-- RimWorld 1.6
+- RimWorld 1.6 or 1.7 (unstable compatibility tested by the maintainer)
 - Harmony
 - Nice Inventory Tab
 - .NET SDK capable of building `net472` for development builds
@@ -51,7 +51,7 @@ The default paths match the maintainer's current RimWorld installation. A differ
 .\build.cmd "C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed"
 ```
 
-The compiled assembly is written to `1.6/Assemblies/`.
+The shared assembly is stored in `1.6/Assemblies/`; LoadFolders.xml maps both RimWorld 1.6 and 1.7 to it. Compatibility with 1.7 unstable was confirmed by the maintainer on 2026-10-14. Preserve the 1.6-built DLL for shared packages; the default build path points to the installed game, which may be 1.7.
 
 ## Clean RimWorld package
 

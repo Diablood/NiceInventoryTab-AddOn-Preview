@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 - RimWorld 1.7 compatibility
+
+- Declare support for RimWorld 1.7 alongside 1.6 following maintainer testing on the unstable branch.
+- Load the existing shared DLL from 1.6/Assemblies on both game versions.
+- Publish as mod version 1.3.1 while preserving the tested 1.3.0 binary and Workshop item 3777164660; no gameplay code changes.
+
 ## 1.3.0
 
 - Add a preview-only clothing/armor button beside the helmet button, using the Core shirt icon and English/French action tooltips.

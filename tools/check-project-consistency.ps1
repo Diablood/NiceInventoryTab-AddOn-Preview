@@ -227,6 +227,26 @@ if ($null -ne $project -and -not [string]::IsNullOrWhiteSpace($numeric)) {
     }
 }
 
+if ($null -ne $about) {
+    $supportedVersions = @($about.ModMetaData.supportedVersions.li | ForEach-Object { [string]$_ })
+    foreach ($gameVersion in @('1.6', '1.7')) {
+        if ($supportedVersions -contains $gameVersion) { Pass "RimWorld $gameVersion compatibility declared." }
+        else { Fail "RimWorld $gameVersion compatibility missing." }
+    }
+}
+try {
+    [xml]$loadFolders = Read-Text 'LoadFolders.xml'
+    foreach ($gameVersion in @('1.6', '1.7')) {
+        $node = $loadFolders.SelectSingleNode("/loadFolders/v$gameVersion")
+        $folders = @($node.li | ForEach-Object { [string]$_ })
+        if ($folders.Count -eq 2 -and $folders[0] -eq '/' -and $folders[1] -eq '1.6') {
+            Pass "RimWorld $gameVersion loads root and shared assembly folder."
+        }
+        else { Fail "Incorrect LoadFolders mapping for RimWorld $gameVersion." }
+    }
+}
+catch { Fail "Could not validate LoadFolders.xml: $($_.Exception.Message)" }
+
 Test-WorkshopPreview -RelativePath "About/Preview.png"
 Test-WorkshopPreview -RelativePath "docs/images/workshop-main.png"
 
@@ -540,7 +560,8 @@ if ($RequirePublicationReady) {
         Fail "Roadmap does not record the current version as validated."
     }
 
-    if ($testingCurrentText -match '(?m)^Status: validated locally after `r\d+`; milestone closed for publication\.\r?$') {
+    $currentTestingSection = [regex]::Match($testingCurrentText, '(?s)## ' + [regex]::Escape($version) + '\r?\n(?<section>.*?)(?=\r?\n## |\z)').Groups['section'].Value
+    if ($currentTestingSection -match '(?m)^Status: validated locally( after `r\d+`; milestone closed for publication|; compatibility metadata release closed for publication)\.\r?$') {
         Pass "Current testing records a completed local validation."
     }
     else {

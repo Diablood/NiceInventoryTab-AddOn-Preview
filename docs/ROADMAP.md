@@ -2,6 +2,10 @@
 
 ## Validated milestones
 
+### 1.3.1 - Declare RimWorld 1.7 compatibility
+
+Maintainer validated the unchanged 1.3.0 DLL on 1.7 unstable and the compatibility metadata update on 2026-10-14. Both versions load the shared 1.6 assembly folder. Released as v1.3.1; Workshop identity preserved.
+
 ### 0.1.0-dev - Establish project foundation
 
 Validated after local revision `r3` and published as `v0.1.0-dev`.

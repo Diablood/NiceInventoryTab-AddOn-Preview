@@ -29,6 +29,12 @@
 - No source, docs, tools or debug files enter the staged upload folder.
 - A first upload without a Workshop ID is allowed and produces an explicit reminder to import the generated file afterward.
 
+## Game version compatibility
+
+- About.xml declares RimWorld 1.6 and 1.7.
+- Both LoadFolders version entries load the root and shared 1.6 assembly folder once.
+- Keep the validated shared DLL when updating compatibility metadata; check its hash in the package and staged mod.
+
 ## Load order
 
 - Harmony loads before the add-on.
