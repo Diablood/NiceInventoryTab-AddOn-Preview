@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.3 - Defer preview texture loading
+
+- Load toolbar icons only on the first gear-tab draw, avoiding graphics asset lookups during static initialization.
+- Address recurring RimWorld 1.7 startup crashes that persisted in 1.3.2; repeated startup and gear-tab tests passed with deferred loading.
+- Retain the separate 1.7 DLL and unchanged historical 1.6 DLL.
+
 ## 1.3.2 - Fix RimWorld 1.7 startup crash
 
 - Initialize texture-owning preview classes through the main-thread startup mechanism.

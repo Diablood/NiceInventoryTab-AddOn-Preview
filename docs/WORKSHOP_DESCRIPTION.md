@@ -102,4 +102,4 @@ Nice Inventory Tab est créé par Andromeda. Ce projet est un add-on indépendan
   - Harmony — `2009463077`
   - Nice Inventory Tab — `3609897594`
 - Suggested visibility for the first verification: private or friends-only.
-- Suggested update change note: `Fix startup crashes on RimWorld 1.7 with main-thread texture initialization and a dedicated 1.7 assembly.`
+- Suggested update change note: `Defer preview icon loading until the gear tab opens to address recurring RimWorld 1.7 startup crashes.`

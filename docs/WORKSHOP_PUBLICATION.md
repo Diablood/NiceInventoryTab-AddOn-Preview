@@ -3,7 +3,7 @@
 ## Published item
 
 - Title: `Nice Inventory Tab Add-on: Preview`
-- Git release version: `1.3.2`
+- Git release version: `1.3.3`
 - Workshop ID: `3777164660`
 - Workshop URL: https://steamcommunity.com/sharedfiles/filedetails/?id=3777164660
 - Identifier file: `About/PublishedFileId.txt`
@@ -28,8 +28,8 @@ Build with build-1.7.cmd against the installed 1.7 game/Harmony. Package both 1.
 From the repository root after local validation:
 
 ```powershell
-.\tools\check-project-consistency.cmd -ExpectedVersion 1.3.2
-.\tools\check-project-consistency.cmd -ExpectedVersion 1.3.2 -RequirePublicationReady
+.\tools\check-project-consistency.cmd -ExpectedVersion 1.3.3
+.\tools\check-project-consistency.cmd -ExpectedVersion 1.3.3 -RequirePublicationReady
 .\build-1.7.cmd
 .\package-mod.cmd -SkipBuild
 .\stage-workshop.cmd -SkipBuild
@@ -50,7 +50,7 @@ Commit the validated feature branch:
 ```powershell
 git add -A
 git diff --cached --check
-git commit -m "1.3.2 - Fix RimWorld 1.7 startup crash"
+git commit -m "1.3.3 - Defer preview texture loading"
 ```
 
 Fast-forward the validated feature branch into `develop`:
@@ -58,7 +58,7 @@ Fast-forward the validated feature branch into `develop`:
 ```powershell
 git switch develop
 git pull --ff-only origin develop
-git merge --ff-only fix/startup-texture-initialization
+git merge --ff-only fix/defer-preview-textures
 git push origin develop
 ```
 
@@ -74,11 +74,11 @@ git push origin main
 Create and push the unique annotated stable tag:
 
 ```powershell
-git tag -a v1.3.2 -m "1.3.2 - Fix RimWorld 1.7 startup crash"
-git push origin v1.3.2
+git tag -a v1.3.3 -m "1.3.3 - Defer preview texture loading"
+git push origin v1.3.3
 ```
 
-Verify that `develop`, `main` and `v1.3.2` resolve to the same commit.
+Verify that `develop`, `main` and `v1.3.3` resolve to the same commit.
 
 ## Workshop update
 
@@ -86,4 +86,4 @@ Verify that `develop`, `main` and `v1.3.2` resolve to the same commit.
 - Run `stage-workshop.cmd`; it preserves item ID `3777164660` in the local upload folder.
 - Use RimWorld's Workshop update action rather than creating a new item.
 - Confirm the Workshop URL still points to item `3777164660` before publishing the update.
-- Suggested Steam change note for `1.3.2`: `Fix startup crashes on RimWorld 1.7 with main-thread texture initialization and a dedicated 1.7 assembly.`
+- Suggested Steam change note for `1.3.3`: `Defer preview icon loading until the gear tab opens to address recurring RimWorld 1.7 startup crashes.`

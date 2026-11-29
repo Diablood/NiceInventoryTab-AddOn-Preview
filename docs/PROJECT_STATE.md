@@ -2,31 +2,26 @@
 
 ## Current milestone
 
-- Version: `1.3.2`
-- Name: Fix RimWorld 1.7 startup crash
-- Branch: `fix/startup-texture-initialization`
-- Base: `v1.3.1` (`8bf2b7c`)
+- Version: `1.3.3`
+- Name: Defer preview texture loading
+- Branch: `fix/defer-preview-textures`
+- Base: `v1.3.2` (`723f4a2`)
 - Status: validated and closed
-- Tag: `v1.3.2`
-- Validated local revision: `r1` (startup correction)
+- Tag: `v1.3.3`
+- Validated local revision: `r1` (defer-textures-r1)
 - Workshop ID: `3777164660`
 - Workshop URL: https://steamcommunity.com/sharedfiles/filedetails/?id=3777164660
 
-## Behavior and implementation
+## Implementation
 
-- Declare main-thread startup for PreviewTogglePatch and PreviewPanelPatch, which own preview textures.
-- Compile a dedicated net10.0 assembly against RimWorld 1.7 and Harmony 3. LoadFolders loads root plus 1.7 for 1.7, root plus 1.6 for 1.6.
-- The 1.7 assembly and source projects target 1.3.2.0. The historical 1.6 assembly remains at its tested 1.3.0.0 version; 1.6 compilation references are unavailable.
-- No save-data migration, actual apparel mutation or changes to Nice Inventory Tab itself.
+- Load preview toolbar textures once, during the first gear-tab GUI draw. No ContentFinder lookup remains in static field initialization.
+- Keep main-thread startup attributes and dedicated 1.7 net10.0 assembly. Runtime/source target version is 1.3.3.0 for 1.7; historical 1.6 binary remains 1.3.0.0.
+- Startup logs identify the loaded DLL; the first draw records when toolbar textures are loaded.
+- No save-data or apparel changes, and no modifications to Nice Inventory Tab itself.
 
-## Validation
+## Validation and limits
 
-- On RimWorld 1.7.5021.1365, the maintainer confirmed several successful launches with Harmony/Core/Nice Inventory Tab/Preview, then confirmed all mod functions.
-- Latest reviewed Player.log shows successful bootstrap and clean shutdown, without the texture-startup warnings or VK_ERROR_DEVICE_LOST.
-- Original crash report: crash-20261129-141101.txt. The Vulkan failure mechanism is not proven; successful regression is user-reported and supported by the startup journal.
-- Source build, consistency/package and deployed-file checks are recorded in TESTING_CURRENT.md.
-- Git publication and local staging do not constitute a Steam Workshop upload.
-
-## Previous release
-
-- v1.3.1 declared 1.6/1.7 compatibility using one shared DLL. Current 1.7 engine builds now use a separate compiled assembly.
+- Maintainer repeated tests without crashing on 2026-11-29 after the 1.3.2 recurrence (crash-20261129-151821.txt).
+- Latest two reviewed logs load defer-textures-r1 from Mods. The latest records first gear-tab texture loading at 15:26:07 and clean closure at 15:27:55. Neither contains device loss or a crash marker.
+- This supports deferred initialization as a fix; the underlying Vulkan device-loss mechanism is not proven. The prior 1.3.2 validation was superseded by a recurring crash.
+- Build, package and binary checks are recorded separately from user-reported testing. Workshop upload remains manual.

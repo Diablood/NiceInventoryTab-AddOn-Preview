@@ -11,14 +11,26 @@ namespace NiceInventoryTabAddOnPreview
         private const float ButtonWidth = 46f;
         private static bool drawFailureLogged;
 
-        private static readonly Texture2D CheckedTexture =
-            ContentFinder<Texture2D>.Get("NiceInventoryTab/Checkbox_Checked", false);
+        private static Texture2D CheckedTexture;
+        private static Texture2D EmptyTexture;
+        private static Texture2D PortraitTexture;
+        private static bool texturesLoaded;
 
-        private static readonly Texture2D EmptyTexture =
-            ContentFinder<Texture2D>.Get("NiceInventoryTab/Checkbox_Empty", false);
+        private static void EnsureTexturesLoaded()
+        {
+            if (texturesLoaded)
+            {
+                return;
+            }
 
-        private static readonly Texture2D PortraitTexture =
-            ContentFinder<Texture2D>.Get("NiceInventoryTab/Portrait", false);
+            // Do not request graphics assets during startup. This is called only
+            // from the host tab's GUI draw callback on the main thread.
+            CheckedTexture = ContentFinder<Texture2D>.Get("NiceInventoryTab/Checkbox_Checked", false);
+            EmptyTexture = ContentFinder<Texture2D>.Get("NiceInventoryTab/Checkbox_Empty", false);
+            PortraitTexture = ContentFinder<Texture2D>.Get("NiceInventoryTab/Portrait", false);
+            texturesLoaded = true;
+            Log.Message("[Nice Inventory Tab Add-on: Preview] Toolbar textures loaded on first gear-tab draw.");
+        }
 
         internal static void Postfix(Rect rectButtons, int indent)
         {
@@ -40,6 +52,7 @@ namespace NiceInventoryTabAddOnPreview
 
         private static void DrawToggle(Rect rectButtons, int indent)
         {
+            EnsureTexturesLoaded();
             Rect buttonRect = new Rect(
                 rectButtons.xMax - ButtonStep * (indent + 1),
                 rectButtons.y,

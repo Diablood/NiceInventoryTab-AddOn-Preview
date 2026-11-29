@@ -2,6 +2,10 @@
 
 ## Validated milestones
 
+### 1.3.3 - Defer preview texture loading
+
+Validated deferred-loading revision r1 after the 1.3.2 crash recurred: repeated startup tests and observed gear-tab opening passed on 2026-11-29. Load toolbar icons at first GUI draw rather than static initialization.
+
 ### 1.3.2 - Fix RimWorld 1.7 startup crash
 
 Validated on 2026-11-29 after startup correction r1: repeated launches and all preview controls passed. Initialize texture-owning classes at main-thread startup and provide a dedicated 1.7 assembly; retain the 1.6 binary. Closed as v1.3.2.

@@ -11,7 +11,7 @@ RimWorld 1.6 / 1.7 add-on for **Nice Inventory Tab** that adds a rotatable and z
 Current stable version:
 
 ```text
-1.3.2 - Fix RimWorld 1.7 startup crash
+1.3.3 - Defer preview texture loading
 ```
 
 Steam Workshop:
@@ -20,7 +20,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3777164660
 
 ## Version-specific builds
 
-RimWorld 1.7 uses a dedicated net10.0 DLL in 1.7/Assemblies, built with build-1.7.cmd. RimWorld 1.6 retains its previously validated binary. Main-thread initialization of preview textures fixes the reported 1.7 startup crash. Repeated startups and all preview controls were validated by the maintainer on 2026-11-29.
+RimWorld 1.7 uses a dedicated net10.0 DLL in 1.7/Assemblies, built with build-1.7.cmd. RimWorld 1.6 retains its previously validated binary. Toolbar textures are loaded on the first gear-tab draw rather than at startup. This addresses the recurring 1.7 startup crash; the precise Vulkan failure mechanism is not established. Repeated startups and all preview controls were validated by the maintainer on 2026-11-29.
 
 ## Features
 

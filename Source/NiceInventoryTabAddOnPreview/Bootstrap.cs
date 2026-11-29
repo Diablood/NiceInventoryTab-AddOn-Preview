@@ -17,6 +17,8 @@ namespace NiceInventoryTabAddOnPreview
                 return;
             }
 
+            Log.Message($"[Nice Inventory Tab Add-on: Preview] Assembly {typeof(Bootstrap).Assembly.GetName().Version}: {typeof(Bootstrap).Assembly.Location}. Toolbar assets remain unloaded until first draw.");
+
             Harmony harmony = new Harmony(HarmonyId);
 
             harmony.Patch(

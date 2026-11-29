@@ -1,5 +1,25 @@
 # Current testing
 
+## 1.3.3
+
+Status: validated locally after `r1`; milestone closed for publication.
+
+- Maintainer repeated the requested test sequence without crashing on 2026-11-29.
+- Latest two logs identify the local deferred-loading DLL and no device-loss crash. Latest log also confirms first gear-tab draw followed by clean shutdown.
+- Rebuild to 1.3.3.0 changes release metadata and startup log wording only after the validated deferred-loading implementation.
+- Final Release build passed with zero warnings/errors; publication-ready consistency and ZIP validation passed for 1.3.3. Compiled 1.7 version is 1.3.3.0, with no toolbar ContentFinder lookup in the static initializer. ZIP size: 937777 bytes. The 1.6 DLL hash remains unchanged. The original 1.3.2 crash recurrence remains documented below; its successful tests were insufficient to establish a durable fix.
+
+
+## Reopened startup crash investigation (2026-11-29)
+
+- Status: release 1.3.2 fix was insufficient; deferred-texture candidate passed repeated maintainer tests on 2026-11-29.
+- New crash: crash-20261129-151821.txt. Same Vulkan device-loss error. Report confirms the actual Workshop 1.7 DLL is 1.3.2.0; the startup-attribute warnings are absent.
+- Earlier successful tests remain historical evidence; they do not establish the crash is resolved.
+- Candidate defers all toolbar ContentFinder calls to first gear-tab GUI draw; no texture lookup remains in static field initialization. Startup logs include the exact assembly path and diagnostic marker.
+- Diagnostic build and consistency check passed (zero warnings/errors). Binary inspection confirms no ContentFinder lookup in toolbar static initialization. Diagnostic package is in dist/diagnostics; the Workshop copy was backed up and updated locally using deploy-startup-test.ps1, with hashes verified. No Steam upload or Git publication performed.
+- Maintainer reports repeated tests without crashing. Latest two logs confirm defer-textures-r1 loaded from the local Mods folder, not the published DLL. Latest log records toolbar texture loading at first gear-tab draw (15:26:07), then clean closure (15:27:55); neither log contains VK_ERROR_DEVICE_LOST or a crash marker. This supports the deferred-loading fix without establishing the precise Vulkan driver failure mechanism. No new release, commit or tag has been created.
+
+
 ## 1.3.2
 
 Status: validated locally after `r1`; milestone closed for publication.
