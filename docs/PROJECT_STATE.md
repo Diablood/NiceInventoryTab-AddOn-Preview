@@ -1,49 +1,32 @@
 # Project state
 
-## Compatibility update (2026-10-14)
+## Current milestone
 
-- Branch: `fix/rimworld-1.7-compatibility`
-- Version: `1.3.1`
-- Name: Declare RimWorld 1.7 compatibility
+- Version: `1.3.2`
+- Name: Fix RimWorld 1.7 startup crash
+- Branch: `fix/startup-texture-initialization`
+- Base: `v1.3.1` (`8bf2b7c`)
 - Status: validated and closed
-- Tag: `v1.3.1`
-- Validated local revision: unchanged DLL with compatibility metadata update.
-- Maintainer reports the existing mod works on RimWorld 1.7 unstable. Installed version: 1.7.4977 rev1248.
-- Add 1.7 to supportedVersions and map v1.7 to the shared 1.6 assembly folder.
-- Preserve the previously validated DLL; no rebuild against 1.7 for this shared package.
-- Mod/source project version is 1.3.1. The shipped DLL intentionally remains assembly version 1.3.0.0, identical to the maintainer-tested binary. Old 1.6 build references are unavailable; compilation was not rerun against 1.7. Maintainer explicitly confirmed tests OK and authorized commit/push/tag on 2026-10-14. No Steam upload is claimed.
-
-## Last released milestone
-
-- Version: `1.3.0`
-- Name: Add apparel preview toggle
-- Branch: `feature/apparel-preview-toggle`
-- Base: `v1.2.0` (`d909f7c`), verified on remote main and develop.
-- Status: validated and closed
-- Validated local revision: `r3`
-- Tag: `v1.3.0`
-- Runtime metadata: `1.3.0` / `1.3.0.0`.
+- Tag: `v1.3.2`
+- Validated local revision: `r1` (startup correction)
 - Workshop ID: `3777164660`
 - Workshop URL: https://steamcommunity.com/sharedfiles/filedetails/?id=3777164660
 
-## Implementation
+## Behavior and implementation
 
-- Linked controls: hiding clothing hides headgear too; showing headgear while clothing is hidden restores the whole outfit. Showing clothing restores the remembered headgear preference. Highlights and action tooltips reflect these transitions.
-- Both default to visible and retain their choices during the session, including zoom, rotation, pawn selection, tab reopen and vanilla view switching.
-- Use the installed RimWorld 1.6 PortraitsCache.Get renderClothes parameter and the Core Apparel_BasicShirt icon.
-- Four 38-pixel controls and three 12-pixel gaps occupy 188 pixels of the existing 222-pixel toolbar; panel size is unchanged.
-- Highlight enabled controls and translate action tooltips in English and French.
-- Do not change actual worn apparel, map rendering, save data or Nice Inventory Tab itself.
-
-## Last closed milestone
-
-- Version: `1.2.0`
-- Tag: `v1.2.0`
-- Status: validated and closed
-- Commit: `d909f7c`
-- Headgear toggle validated in game by the maintainer; main, develop and the annotated tag were verified on GitHub.
-- Git publication does not assert a Steam upload.
+- Declare main-thread startup for PreviewTogglePatch and PreviewPanelPatch, which own preview textures.
+- Compile a dedicated net10.0 assembly against RimWorld 1.7 and Harmony 3. LoadFolders loads root plus 1.7 for 1.7, root plus 1.6 for 1.6.
+- The 1.7 assembly and source projects target 1.3.2.0. The historical 1.6 assembly remains at its tested 1.3.0.0 version; 1.6 compilation references are unavailable.
+- No save-data migration, actual apparel mutation or changes to Nice Inventory Tab itself.
 
 ## Validation
 
-See TESTING_CURRENT.md for automated evidence and the linked-control transition tests. Maintainer confirmed r3 tests OK on 2026-10-04, including restoration of the remembered headgear preference.
+- On RimWorld 1.7.5021.1365, the maintainer confirmed several successful launches with Harmony/Core/Nice Inventory Tab/Preview, then confirmed all mod functions.
+- Latest reviewed Player.log shows successful bootstrap and clean shutdown, without the texture-startup warnings or VK_ERROR_DEVICE_LOST.
+- Original crash report: crash-20261129-141101.txt. The Vulkan failure mechanism is not proven; successful regression is user-reported and supported by the startup journal.
+- Source build, consistency/package and deployed-file checks are recorded in TESTING_CURRENT.md.
+- Git publication and local staging do not constitute a Steam Workshop upload.
+
+## Previous release
+
+- v1.3.1 declared 1.6/1.7 compatibility using one shared DLL. Current 1.7 engine builds now use a separate compiled assembly.

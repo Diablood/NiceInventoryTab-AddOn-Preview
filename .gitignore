@@ -10,3 +10,5 @@
 *.user
 *.suo
 dist/
+
+1.7/Assemblies/*

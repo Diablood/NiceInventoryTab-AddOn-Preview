@@ -11,12 +11,16 @@ RimWorld 1.6 / 1.7 add-on for **Nice Inventory Tab** that adds a rotatable and z
 Current stable version:
 
 ```text
-1.3.1 - Declare RimWorld 1.7 compatibility
+1.3.2 - Fix RimWorld 1.7 startup crash
 ```
 
 Steam Workshop:
 
 https://steamcommunity.com/sharedfiles/filedetails/?id=3777164660
+
+## Version-specific builds
+
+RimWorld 1.7 uses a dedicated net10.0 DLL in 1.7/Assemblies, built with build-1.7.cmd. RimWorld 1.6 retains its previously validated binary. Main-thread initialization of preview textures fixes the reported 1.7 startup crash. Repeated startups and all preview controls were validated by the maintainer on 2026-11-29.
 
 ## Features
 
@@ -42,7 +46,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3777164660
 From the repository root:
 
 ```powershell
-.\build.cmd
+.\build-1.7.cmd
 ```
 
 The default paths match the maintainer's current RimWorld installation. A different RimWorld Managed directory can be passed as the first argument.
@@ -51,7 +55,7 @@ The default paths match the maintainer's current RimWorld installation. A differ
 .\build.cmd "C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed"
 ```
 
-The shared assembly is stored in `1.6/Assemblies/`; LoadFolders.xml maps both RimWorld 1.6 and 1.7 to it. Compatibility with 1.7 unstable was confirmed by the maintainer on 2026-10-14. Preserve the 1.6-built DLL for shared packages; the default build path points to the installed game, which may be 1.7.
+For the startup correction candidate, RimWorld 1.7 loads 1.7/Assemblies and uses build-1.7.cmd. RimWorld 1.6 retains the old binary in 1.6/Assemblies. Historical shared-DLL compatibility was tested in October, before the current startup crash.
 
 ## Clean RimWorld package
 

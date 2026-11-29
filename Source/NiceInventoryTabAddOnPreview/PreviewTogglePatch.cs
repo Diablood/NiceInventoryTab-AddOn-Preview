@@ -4,6 +4,7 @@ using Verse;
 
 namespace NiceInventoryTabAddOnPreview
 {
+    [StaticConstructorOnStartup]
     internal static class PreviewTogglePatch
     {
         private const float ButtonStep = 54f;

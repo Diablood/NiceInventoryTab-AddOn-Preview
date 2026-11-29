@@ -2,6 +2,10 @@
 
 ## Validated milestones
 
+### 1.3.2 - Fix RimWorld 1.7 startup crash
+
+Validated on 2026-11-29 after startup correction r1: repeated launches and all preview controls passed. Initialize texture-owning classes at main-thread startup and provide a dedicated 1.7 assembly; retain the 1.6 binary. Closed as v1.3.2.
+
 ### 1.3.1 - Declare RimWorld 1.7 compatibility
 
 Maintainer validated the unchanged 1.3.0 DLL on 1.7 unstable and the compatibility metadata update on 2026-10-14. Both versions load the shared 1.6 assembly folder. Released as v1.3.1; Workshop identity preserved.

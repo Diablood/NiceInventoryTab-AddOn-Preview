@@ -58,11 +58,11 @@ function Test-WorkshopPreview {
     }
 
     $file = Get-Item -LiteralPath $path
-    if ($file.Length -lt 1MB) {
-        Pass "Workshop preview remains below 1 MB: $($file.Length) bytes."
+    if ($file.Length -lt 1000000) {
+        Pass "Workshop preview remains below 1,000,000 bytes: $($file.Length) bytes."
     }
     else {
-        Fail "Workshop preview is $($file.Length) bytes; it must remain below 1 MB."
+        Fail "Workshop preview is $($file.Length) bytes; it must remain below 1,000,000 bytes."
     }
 
     try {
@@ -239,14 +239,20 @@ try {
     foreach ($gameVersion in @('1.6', '1.7')) {
         $node = $loadFolders.SelectSingleNode("/loadFolders/v$gameVersion")
         $folders = @($node.li | ForEach-Object { [string]$_ })
-        if ($folders.Count -eq 2 -and $folders[0] -eq '/' -and $folders[1] -eq '1.6') {
-            Pass "RimWorld $gameVersion loads root and shared assembly folder."
+        if ($folders.Count -eq 2 -and $folders[0] -eq '/' -and $folders[1] -eq $gameVersion) {
+            Pass "RimWorld $gameVersion loads root and its version-specific assembly folder."
         }
         else { Fail "Incorrect LoadFolders mapping for RimWorld $gameVersion." }
     }
 }
 catch { Fail "Could not validate LoadFolders.xml: $($_.Exception.Message)" }
 
+foreach ($sourceFile in @('PreviewPanelPatch.cs', 'PreviewTogglePatch.cs')) {
+    $source = Read-Text ("Source/NiceInventoryTabAddOnPreview/" + $sourceFile)
+    if ($source -match '\[StaticConstructorOnStartup\]\s+internal static class') {
+        Pass "Main-thread startup declared: $sourceFile"
+    } else { Fail "Missing main-thread startup declaration: $sourceFile" }
+}
 Test-WorkshopPreview -RelativePath "About/Preview.png"
 Test-WorkshopPreview -RelativePath "docs/images/workshop-main.png"
 

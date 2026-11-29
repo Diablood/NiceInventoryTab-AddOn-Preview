@@ -1,5 +1,9 @@
 # Clean RimWorld package
 
+## Version-specific assembly packaging
+
+Build 1.7 with build-1.7.cmd (net10.0; installed game path and Harmony17Dir are configurable MSBuild properties). Package includes both 1.6 and 1.7 DLLs, with version-specific LoadFolders mappings. package-mod.cmd defaults to building 1.7; -SkipBuild packages existing assemblies. The 1.6 binary is retained because its build references are unavailable.
+
 ## Purpose
 
 The repository contains source code, tests and project documentation that must not be shipped in the player-facing mod archive. The package generator builds the Release assembly and creates a clean RimWorld ZIP from a runtime allowlist.
@@ -26,10 +30,10 @@ For the shared 1.6/1.7 compatibility package, preserve the validated 1.6-built a
 
 ## Output
 
-For stable version `1.3.1`, the generated archive is:
+For stable version `1.3.2`, the generated archive is:
 
 ```text
-dist/NiceInventoryTab-AddOn-Preview-1.3.1.zip
+dist/NiceInventoryTab-AddOn-Preview-1.3.2.zip
 ```
 
 Its installable layout is:

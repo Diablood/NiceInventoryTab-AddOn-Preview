@@ -5,6 +5,7 @@ using Verse;
 
 namespace NiceInventoryTabAddOnPreview
 {
+    [StaticConstructorOnStartup]
     internal static class PreviewPanelPatch
     {
         internal const float PanelWidth = 244f;

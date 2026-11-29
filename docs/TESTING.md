@@ -32,7 +32,7 @@
 ## Game version compatibility
 
 - About.xml declares RimWorld 1.6 and 1.7.
-- Both LoadFolders version entries load the root and shared 1.6 assembly folder once.
+- LoadFolders loads root plus 1.6 for RimWorld 1.6 and root plus 1.7 for RimWorld 1.7; do not load both DLLs in one game session.
 - Keep the validated shared DLL when updating compatibility metadata; check its hash in the package and staged mod.
 
 ## Load order

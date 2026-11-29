@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2 - Fix RimWorld 1.7 startup crash
+
+- Initialize texture-owning preview classes through the main-thread startup mechanism.
+- Build and load a dedicated RimWorld 1.7 DLL; preserve the existing 1.6 DLL.
+- Maintainer confirmed multiple successful startups and all mod functionality after the fix; latest startup log has no texture-startup warnings or device-loss crash.
+
 ## 1.3.1 - RimWorld 1.7 compatibility
 
 - Declare support for RimWorld 1.7 alongside 1.6 following maintainer testing on the unstable branch.

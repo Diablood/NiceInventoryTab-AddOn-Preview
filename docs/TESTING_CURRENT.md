@@ -1,5 +1,29 @@
 # Current testing
 
+## 1.3.2
+
+Status: validated locally after `r1`; milestone closed for publication.
+
+- Maintainer confirmed several successful startups and all preview features on 2026-11-29: visibility, rotation, zoom, outfit/headgear and vanilla-view switching.
+- Reviewed Player.log shows successful initialization and clean shutdown with no texture-startup warning or device-loss crash.
+- Release rebuild targets 1.3.2.0 on RimWorld 1.7; the 1.6 binary is retained unchanged. No new gameplay code is introduced after the validated candidate.
+- Final Release build passed with zero warnings/errors. Publication-ready check passed for 1.3.2. ZIP validated with nine runtime files matching source by SHA-256.
+- Compiled 1.7 assembly reports version 1.3.2.0; both texture-owning classes carry the startup attribute. Historical 1.6 DLL hash is unchanged.
+- About/Preview.png is 913949 bytes, below the enforced 1,000,000-byte budget (Steamworks preview requirements reviewed on 2026-11-29).
+- After Git publication, stage the clean runtime package in Mods and verify every deployed file against the ZIP. Steam upload remains manual.
+
+
+## Startup crash correction candidate (2026-11-29)
+
+- User reports startup crashes only with the add-on present in a four-mod minimal list.
+- Reviewed crash-20261129-141101.txt and matching Logs/Player.log: VK_ERROR_DEVICE_LOST in Vulkan presentation, not a managed exception in the add-on. Texture startup warnings name both preview patch classes.
+- Add StaticConstructorOnStartup to those classes; build a dedicated 1.7 net10.0 assembly. Maintainer confirmed multiple successful launches after the fix on 2026-11-29. The precise graphics-driver failure mechanism is not proven.
+- Build succeeded on 1.7 references with zero warnings/errors; consistency and package validation passed. Inspected compiled metadata: both patch classes carry Verse.StaticConstructorOnStartup; 1.7 references UnityStubs and Harmony 3.
+- Candidate deployed to Workshop folder 3777164660 with verified hashes and backup dist/startup-backup-20261129-141859-003.zip. Deployment command: tools/deploy-startup-test.ps1 -RepositoryRoot . -TargetModDirectory <installed mod folder>. Workshop publishing was not performed.
+- Latest Player.log on 2026-11-29 contains successful add-on bootstrap at 14:22:44 and clean log closure at 14:22:47; no VK_ERROR_DEVICE_LOST, crash marker or missing texture-startup attribute warning was found. Maintainer subsequently confirmed all mod functionality passed: preview, rotation, zoom, clothing/headgear and vanilla-view switching. Startup and functional regression are validated by the maintainer on 2026-11-29.
+- Required test: several consecutive startups with Harmony/Core/Nice Inventory Tab/Preview, then load a test save and check preview, zoom, rotation, clothing/headgear and vanilla-view switching. Confirm no texture-startup warning remains.
+
+
 ## 1.3.1
 
 Status: validated locally; compatibility metadata release closed for publication.

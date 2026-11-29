@@ -1,9 +1,10 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [string]$RepositoryRoot,
     [string]$OutputDirectory,
     [string]$RimWorldManagedDir,
-    [switch]$SkipBuild
+    [switch]$SkipBuild,
+    [ValidateSet('1.6','1.7')][string]$GameVersion = '1.7'
 )
 
 Set-StrictMode -Version Latest
@@ -40,8 +41,8 @@ function Assert-WorkshopPreview {
     }
 
     $previewInfo = Get-Item -LiteralPath $Path
-    if ($previewInfo.Length -ge 1MB) {
-        throw "About/Preview.png must remain below 1 MB; current size is $($previewInfo.Length) bytes."
+    if ($previewInfo.Length -ge 1000000) {
+        throw "About/Preview.png must remain below 1,000,000 bytes; current size is $($previewInfo.Length) bytes."
     }
 
     Add-Type -AssemblyName System.Drawing
@@ -84,7 +85,7 @@ if ($version -notmatch '^\d+\.\d+\.\d+(-dev)?$') {
 }
 
 if (-not $SkipBuild) {
-    $buildCommand = Join-Path $RepositoryRoot "build.cmd"
+    $buildCommand = Join-Path $RepositoryRoot $(if ($GameVersion -eq '1.7') { 'build-1.7.cmd' } else { 'build.cmd' })
     if (-not (Test-Path -LiteralPath $buildCommand -PathType Leaf)) {
         throw "Build command not found: $buildCommand"
     }
@@ -94,7 +95,8 @@ if (-not $SkipBuild) {
         & $buildCommand
     }
     else {
-        & $buildCommand $RimWorldManagedDir
+        if ($GameVersion -eq '1.7') { & $buildCommand "-p:RimWorld17Dir=$RimWorldManagedDir" }
+        else { & $buildCommand $RimWorldManagedDir }
     }
 
     if ($LASTEXITCODE -ne 0) {
@@ -115,6 +117,7 @@ $stagedModRoot = Join-Path $stagingRoot $packageFolderName
 $runtimeDirectories = @(
     "About",
     "1.6",
+    "1.7",
     "Common",
     "Defs",
     "Languages",
@@ -185,6 +188,9 @@ try {
         }
     }
 
+    if (-not (Test-Path -LiteralPath (Join-Path $stagedModRoot '1.7/Assemblies/NiceInventoryTabAddOnPreview.dll'))) {
+        throw 'Missing dedicated RimWorld 1.7 assembly.'
+    }
     Assert-WorkshopPreview -Path (Join-Path $stagedModRoot "About/Preview.png")
 
     foreach ($forbiddenName in $forbiddenTopLevelNames) {
@@ -218,7 +224,8 @@ try {
             "$packageFolderName/About/Preview.png",
             "$packageFolderName/About/ModIcon.png",
             "$packageFolderName/LoadFolders.xml",
-            "$packageFolderName/1.6/Assemblies/NiceInventoryTabAddOnPreview.dll"
+            "$packageFolderName/1.6/Assemblies/NiceInventoryTabAddOnPreview.dll",
+            "$packageFolderName/1.7/Assemblies/NiceInventoryTabAddOnPreview.dll"
         )
 
         foreach ($requiredEntry in $requiredEntries) {
