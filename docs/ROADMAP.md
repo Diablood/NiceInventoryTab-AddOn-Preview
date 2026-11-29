@@ -2,6 +2,10 @@
 
 ## Validated milestones
 
+### 1.3.4 - Minimize static preview state
+
+Five full candidate startups passed; maintainer reported functions tested without reporting anomalies. Five further startup trials of the final clean 1.3.4 binary ended cleanly. Closed for publication as v1.3.4.
+
 ### 1.3.3 - Defer preview texture loading
 
 Validated deferred-loading revision r1 after the 1.3.2 crash recurred: repeated startup tests and observed gear-tab opening passed on 2026-11-29. Load toolbar icons at first GUI draw rather than static initialization.

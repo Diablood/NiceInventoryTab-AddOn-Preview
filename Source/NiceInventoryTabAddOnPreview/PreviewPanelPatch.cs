@@ -22,7 +22,7 @@ namespace NiceInventoryTabAddOnPreview
         private const float RotationButtonSize = 38f;
         private const float RotationButtonGap = 12f;
 
-        private static readonly Vector3 PortraitCameraOffset = new Vector3(0f, 0f, 0.3f);
+        private static Vector3 PortraitCameraOffset => new Vector3(0f, 0f, 0.3f);
 
         private static Texture2D headgearIcon;
         private static Texture2D apparelIcon;
@@ -30,7 +30,7 @@ namespace NiceInventoryTabAddOnPreview
         private static bool drawFailureLogged;
         private static bool renderFailureLogged;
         private static bool extensionApplied;
-        private static ITab_Pawn_Gear extendedTab;
+        private static object extendedTab;
         private static float previousBaseWidth;
         private static float previousExpandedWidth;
 

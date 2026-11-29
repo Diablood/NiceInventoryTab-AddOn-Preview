@@ -319,7 +319,7 @@ foreach ($sourceCheck in @(
     @{ Path = $bootstrapPath; Fragments = @("CompatibilityTargets.TryValidate", "PreviewTogglePatch", "PreviewPanelPatch.Prefix", "PreviewPanelPatch.Postfix", "harmony.Patch") },
     @{ Path = $compatibilityPath; Fragments = @("MatchesPrefixSignature", "MatchesAddonCheckBoxesSignature", "MakeByRefType") },
     @{ Path = $togglePatchPath; Fragments = @("DrawToggle", "PreviewState.ToggleVisibility", "NITAP_PreviewToggle") },
-    @{ Path = $previewPanelPath; Fragments = @("ref Vector2 __1", "RestorePreviouslyExpandedWidth", "previousExpandedWidth", "PanelGap = 0f", "PanelTopInset", "Widgets.DrawWindowBackground", "Widgets.DrawMenuSection", "PortraitsCache.Get", "PortraitCameraOffset = new Vector3(0f, 0f, 0.3f)", "cameraOffset: PortraitCameraOffset", "cameraZoom: PreviewState.CameraZoom", "TexButton.Minus", "TexButton.Plus", "TexUI.ArrowTexLeft", "TexUI.ArrowTexRight", "RotateCounterclockwise", "RotateClockwise") },
+    @{ Path = $previewPanelPath; Fragments = @("ref Vector2 __1", "RestorePreviouslyExpandedWidth", "previousExpandedWidth", "PanelGap = 0f", "PanelTopInset", "Widgets.DrawWindowBackground", "Widgets.DrawMenuSection", "PortraitsCache.Get", "PortraitCameraOffset => new Vector3(0f, 0f, 0.3f)", "cameraOffset: PortraitCameraOffset", "cameraZoom: PreviewState.CameraZoom", "TexButton.Minus", "TexButton.Plus", "TexUI.ArrowTexLeft", "TexUI.ArrowTexRight", "RotateCounterclockwise", "RotateClockwise") },
     @{ Path = $previewStatePath; Fragments = @("MinCameraZoom = 0.25f", "MaxCameraZoom = 2f", "CameraZoomStep = 0.1f", "Mathf.Min", "Mathf.Max", "ZoomIn", "ZoomOut") }
 )) {
     if (-not (Test-Path -LiteralPath $sourceCheck.Path -PathType Leaf)) {

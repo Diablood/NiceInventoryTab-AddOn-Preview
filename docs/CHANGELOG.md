@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.4 - Minimize static preview state
+
+- Compute the portrait camera offset when needed instead of retaining a static vector field.
+- Track the expanded gear tab through an object reference while retaining the same identity comparison and width restoration.
+- Keep first-draw texture loading and version-specific DLLs. Preserve zoom, rotation, outfit/headgear controls and save data.
+- Remove temporary startup-isolation modes from the runtime. Candidate passed five startup trials and maintainer-reported functional testing; the underlying Vulkan failure mechanism remains unproven.
+
 ## 1.3.3 - Defer preview texture loading
 
 - Load toolbar icons only on the first gear-tab draw, avoiding graphics asset lookups during static initialization.

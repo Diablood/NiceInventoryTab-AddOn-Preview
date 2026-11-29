@@ -1,5 +1,53 @@
 # Current testing
 
+## 1.3.4
+
+Status: validated locally after `r1`; milestone closed for publication.
+
+- Five candidate launches ended cleanly with all patches enabled. Maintainer subsequently reported functions tested in-game with no anomaly reported.
+- Final code removes diagnostic switches/conditional attributes and retains the two static-state changes. Final 1.3.4 binary passed five additional startup trials; all logged clean shutdown and no device loss. Logs retained in dist/isolation-matrix-results/release-1.log through release-5.log.
+- Original 1.6 DLL is intentionally retained unchanged. No save-data change or migration.
+- Release build passed with zero warnings/errors. Publication-ready consistency and ZIP validation passed. Nine packaged runtime files match source by SHA-256; no diagnostics or PDBs are present. Final DLL version is 1.3.4.0; camera backing field is absent, tab cache is System.Object, startup attributes are present and diagnostic mode reader is absent. Legacy 1.6 DLL hash is unchanged.
+- Five final startup trials ended cleanly. Local staging is performed after Git publication and verified against the ZIP; Steam upload remains manual.
+
+
+## Progressive assembly isolation and candidate (2026-11-29)
+
+- Status: five clean startup trials completed; maintainer reports in-game functions tested, with no failure reported. Release preparation pending; no new publication.
+- Two clean launches each: dependency markers only, PreviewState, and PreviewState plus toolbar class (startup attributes disabled).
+- Panel class without automatic execution: clean/crash/clean across three launches. Reduced panel fields only also crashed. Icon fields changed to object still crashed, and removing the static vector initializer alone also crashed.
+- Further reduced fields with generic types: one clean launch. One clean launch with the equipment-tab field type restored; two clean launches with the vector field type alone restored. These small samples do not establish that any individual type is the cause.
+- New full candidate: replace the static readonly camera vector with an equivalent computed property, and retain the previously expanded tab through an object reference (identity comparisons unchanged). No preview rendering behavior or save data is intentionally changed.
+- Full candidate compiled successfully and was installed in Mods with diagnostic mode all. Five successive startup observations ended with clean exits; no Vulkan device-loss marker. All patches were enabled. Agent launches were observed at the menu. The maintainer subsequently reported functions tested in-game, without reporting an anomaly.
+- DLL hashes verified before each run. Per-run logs, deployment hashes and results are retained under dist/isolation-matrix-results. No new version, commit, tag, GitHub push or Workshop upload.
+- Current Mods copy is the FUNCTIONAL full candidate, not the earlier empty DLL. PreviewStartupDiagnostic.txt is set to all; do not upload diagnostic files to Workshop.
+- The Vulkan failure mechanism remains unproven. Five successful trials do not establish permanent resolution of an intermittent crash.
+- Consistency check recognizes the conditional startup attributes used by the isolation builds; startup attributes remain enabled in the deployed full candidate.
+
+
+## Agent-run isolation evidence (2026-11-29)
+
+- mode=none, full DLL: crash at 15:41:22, with the log explicitly confirming zero installed Harmony patches (dist/isolation-none-crash.log).
+- No DLL, same active mod/assets: game remained open from 15:42:05 until normal exit at 15:43:37 (dist/isolation-no-dll-stable.log). DLL was restored afterwards.
+- mode=none, full DLL repeated: crash at 15:44:13 after the same zero-patches log (dist/isolation-none-crash-2.log).
+- Full DLL compiled without any StaticConstructorOnStartup attributes: crash at 15:45:24 without bootstrap logs (dist/isolation-no-init-crash.log). Absence of startup attributes was verified in the binary.
+- Minimal net10.0 DLL, same assembly identity but no preview types or RimWorld/Harmony references: no device loss observed from launch at 15:46:46 through agent-requested normal exit (dist/isolation-empty-stable.log).
+- These limited trials implicate loading/inspection of the full assembly more than execution of its patches; they do not establish the precise Vulkan cause or rule out timing effects.
+- Mods currently contains the MINIMAL INACTIVE DIAGNOSTIC DLL, not a usable preview release. Original diagnostic full DLL is backed up in dist/isolation-none-original.dll; no-init and empty variants are preserved separately. Do not publish these diagnostics.
+- No save was loaded or written. ModsConfig and original game files were not edited. No GitHub or Workshop publication occurred in this diagnostic sequence.
+
+
+## Startup isolation diagnostic (2026-11-29)
+
+- Branch: `diagnostic/isolate-startup-patches`; status: test pending. Version remains 1.3.3; no new release/tag.
+- crash-20261129-153648.txt confirms Vulkan device loss with the correct 1.3.3 DLL from Mods. Toolbar textures had not been requested; deferred loading alone is insufficient.
+- PreviewStartupDiagnostic.txt beside the 1.7 DLL selects none/toolbar/panel/all. No file means normal behavior (all). Invalid/unreadable mode disables patches and logs the reason.
+- Build and consistency check passed with zero warnings/errors. Diagnostic installed in Mods after automatic backup; DLL hash verified and local mode file verified as none. No runtime success is claimed yet.
+- Current test is none: mod, assemblies and assets remain present, but bootstrap returns before compatibility lookup and Harmony patch installation. Other startup-attributed classes remain loaded, so this isolates patches, not every consequence of loading the mod.
+- Run the same four-mod list several times, waiting at the menu. Preview and its toolbar control are intentionally inactive. Check the log for isolation-r1, mode=none and zero Harmony patches. A successful run is not sufficient by itself because previous crashes were intermittent.
+- Existing 1.3.3 validation above/below is historical and superseded by the crash recurrence. No diagnostic publication to GitHub or Workshop.
+
+
 ## 1.3.3
 
 - Primary Workshop preview updated from 1.6 to 1.7 on 2026-11-29. Verified 1280x720 and 868998 bytes; all pixel changes are confined to the last version digit. About/Preview.png and docs/images/workshop-main.png match exactly.

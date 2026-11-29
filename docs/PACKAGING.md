@@ -30,10 +30,10 @@ For the shared 1.6/1.7 compatibility package, preserve the validated 1.6-built a
 
 ## Output
 
-For stable version `1.3.3`, the generated archive is:
+For stable version `1.3.4`, the generated archive is:
 
 ```text
-dist/NiceInventoryTab-AddOn-Preview-1.3.3.zip
+dist/NiceInventoryTab-AddOn-Preview-1.3.4.zip
 ```
 
 Its installable layout is:
