@@ -14,14 +14,14 @@ The initial upload is complete. The identifier file is a permanent release artif
 
 Use the two prepared images in this order:
 
-1. `docs/images/workshop-main.png` — primary promotional image with the mod title and RimWorld `1.6` badge. The same image is stored as `About/Preview.png`.
+1. `docs/images/workshop-main.png` — primary promotional image with the mod title and RimWorld `1.7` badge. The same image is stored as `About/Preview.png`.
 2. `docs/images/workshop-preview.png` — secondary in-game screenshot showing the actual integrated result.
 
 The existing images illustrate the integrated preview and zoom controls; they predate the headgear and outfit buttons. Refreshing them is a follow-up presentation task.
 
 ## RimWorld 1.7 startup correction
 
-Build with build-1.7.cmd against the installed 1.7 game/Harmony. Package both 1.6 and 1.7 folders; the 1.6 DLL remains unchanged. Stage the complete runtime package into Mods using stage-workshop.cmd -SkipBuild. Preserve item 3777164660. Existing promotional images retain their original 1.6 badge.
+Build with build-1.7.cmd against the installed 1.7 game/Harmony. Package both 1.6 and 1.7 folders; the 1.6 DLL remains unchanged. Stage the complete runtime package into Mods using stage-workshop.cmd -SkipBuild. Preserve item 3777164660. The primary promotional image now displays the 1.7 badge; the rest of its pixels are unchanged.
 
 ## Build and stage the clean local mod
 

@@ -2,6 +2,8 @@
 
 ## 1.3.3
 
+- Primary Workshop preview updated from 1.6 to 1.7 on 2026-11-29. Verified 1280x720 and 868998 bytes; all pixel changes are confined to the last version digit. About/Preview.png and docs/images/workshop-main.png match exactly.
+
 Status: validated locally after `r1`; milestone closed for publication.
 
 - Maintainer repeated the requested test sequence without crashing on 2026-11-29.
